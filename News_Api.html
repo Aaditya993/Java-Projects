@@ -1,0 +1,69 @@
+05f022865e624f3b849bde4add14a3a1
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Widget</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .widget {
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 400px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+        }
+        .headline {
+            margin-bottom: 10px;
+        }
+        .headline a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        .headline a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>News Widget</h1>
+    <div class="widget">
+        <h2>Top Headlines</h2>
+        <div id="newsList"></div>
+    </div>
+
+    <script>
+        async function fetchNews() {
+            const apiKey = '05f022865e624f3b849bde4add14a3a1';  
+            const url = `https://newsapi.org/v2/top-headlines?sources=bbc-news&apiKey=${apiKey}`;
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error('Failed to fetch news');
+                }
+                const data = await response.json();
+                const articles = data.articles.slice(0, 5);  
+                const newsList = document.getElementById('newsList');
+                newsList.innerHTML = '';  
+                articles.forEach(article => {
+                    const headline = document.createElement('div');
+                    headline.className = 'headline';
+                    headline.innerHTML = `<a href="${article.url}" target="_blank">${article.title}</a>`;
+                    newsList.appendChild(headline);
+                });
+            } catch (error) {
+                document.getElementById('newsList').innerText = `Error: ${error.message}`;
+            }
+        }
+
+      
+        fetchNews();
+    </script>
+</body>
+</html>
